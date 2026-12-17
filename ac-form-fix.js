@@ -1,6 +1,11 @@
-<script>
 (function () {
-  // checkbox look for the radios
+  // 1. Load the ActiveCampaign form (renders into <div class="_form_1">)
+  var ac = document.createElement('script');
+  ac.src = 'https://fivebcapital.activehosted.com/f/embed.php?id=1';
+  ac.charset = 'utf-8';
+  document.head.appendChild(ac);
+
+  // 2. Checkbox look for the radios
   var style = document.createElement('style');
   style.textContent =
     '.ac-cb{-webkit-appearance:none;appearance:none;width:18px;height:18px;' +
@@ -12,6 +17,7 @@
     'transform:rotate(45deg);}';
   document.head.appendChild(style);
 
+  // 3. Replace labels and align
   var map = {
     'Newsletter: Financing': 'Sign me up for the Commercial Mortgage Newsletter &amp; Rate Forecast and contact me about financing.<br>No obligation. No hard sell. Just a conversation.',
     'Newsletter: Only': 'Sign me up for the Commercial Mortgage Newsletter &amp; Rate Forecast.<br>But don’t send anything else or share my contact info with others.<br>Or contact me.<br>Ever.<br>I mean it.'
@@ -48,7 +54,6 @@
       l.appendChild(text);
       done++;
     });
-    if (done >= total || ++tries > 40) clearInterval(timer);
+    if (done >= total || ++tries > 80) clearInterval(timer);
   }, 250);
 })();
-</script>
